@@ -1,0 +1,37 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+
+<h1>Все публикации</h1>
+
+{% for article in articles %}
+
+<div class="card">
+    <h2>{{ article.title }}</h2>
+
+    <p class="date">
+        Опубликовано: {{ article.created_at|date:"d.m.Y H:i" }}
+    </p>
+
+    <p>{{ article.content|linebreaksbr }}</p>
+
+    <a class="btn"
+       href="{% url 'article_edit' article.id %}">
+        Редактировать
+    </a>
+</div>
+
+{% empty %}
+
+<div class="card">
+    <h2>Публикаций пока нет</h2>
+    <p>Создайте свою первую статью.</p>
+
+    <a class="btn" href="{% url 'article_create' %}">
+        Создать статью
+    </a>
+</div>
+
+{% endfor %}
+
+{% endblock %}
